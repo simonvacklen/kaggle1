@@ -37,7 +37,7 @@ y_train = train[target].astype(str)
 cat_cols = X_train.select_dtypes(include=["object", "string"]).columns.tolist()
 num_cols = X_train.select_dtypes(include=["int64", "float64", "int32", "float32"]).columns.tolist()
 
-# Check for collinear numeric variables
+# check collinear
 print("Checking for collinear variables...")
 correlation_threshold = 0.9
 correlation_matrix = X_train[num_cols].corr().abs()
@@ -53,7 +53,7 @@ for i in range(len(correlation_matrix.columns)):
             high_corr_pairs.append((var1, var2, corr_value))
             print(f"High correlation found: {var1} and {var2} (r={corr_value:.3f})")
 
-# For each high correlation pair, decide which one to remove
+# remove with corr to target
 if high_corr_pairs:
     print("\nRemoving collinear variables...")
     label_encoder = LabelEncoder()
